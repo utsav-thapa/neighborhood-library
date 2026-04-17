@@ -1,4 +1,8 @@
-package PACKAGE_NAME;
-
 public class Book {
+    public static void main(String[] args) {
+
+
+
+    }
+
 }
