@@ -8,12 +8,15 @@ public class Book {
         initializeBooks();
         System.out.println(books[1].title);
         boolean exit = false;
-        while (!exit) {
+        do {
             welcomeScreen();
-
-
         }
+        while (!exit);
     }
+
+
+
+
 
     public static void initializeBooks() {
         books[0] = new BookProperties(1, "9780439708180", "Harry Potter and the Sorcerer's Stone", false, "");
@@ -62,15 +65,36 @@ public class Book {
                 System.out.print(currentBook.id + "\t");
                 System.out.print(currentBook.isbn + "\t");
                 System.out.println(currentBook.title + "\t");
-                }
+            }
             String availableBooksMenu = """
                     Here are your options.
                     a. Checkout a book? (press 1)
                     b. Main Menu (press 2)
-                    """
-        }
+                    """;
+            System.out.println(availableBooksMenu);
+            String userinput = scanner.nextLine();
 
+            switch (userinput) {
+                case "1":
+                    System.out.println("Which book would you like to check out? (Enter the book ID)");
+                    userinput = scanner.nextLine();
+                    int id = Integer.parseInt(userinput);
+
+                    System.out.println("What is your name?");
+                    String name = scanner.nextLine();
+
+                    books[id - 1].isCheckedOut = true;
+                    books[id - 1].checkedOutTo = name;
+                    break;
+                case "2":
+                    break;
+                default:
+                    System.err.println("Wrong Selection");
+            }
+        }
     }
+
+
 
     public static void showCheckedoutBooks() {
         System.out.println("None of the books are checked.");
